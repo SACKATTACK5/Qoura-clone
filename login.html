@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html dir ="rtl" lang = "ar">
+<head >
+	<title>تسجيل الدخول</title>
+	<link rel="stylesheet" href="login.css" />
+	<meta charset="utf-8"/>
+</head>
+<body>
+	<div class="logo">
+		<div class="circle"></div>
+	</div>
+	<form name="login" action="login0.php" method="POST" onsubmit="return checkEmail()">
+		<a>البريد  الالكتروني:</a>
+		<input type="text" name="mail" id ="email0" value=""><br/>
+		<a>كلمة المرور:</a>
+		<input type="password" name="password" value=""><br/>
+		<input type="submit" class="b" value="تسجيل الدخول">
+		<div id="errorBox" style="margin: 10px 0; padding: 10px; display: none;"></div>
+	</form>
+	<script>
+		window.onload=function(){
+			let savedBG=localStorage.getItem('background_image');
+			console.log(savedBG);
+			if(savedBG){
+				document.documentElement.style.setProperty('background',savedBG);
+			}
+			//localStorage.clear();
+		}
+		function checkEmail() {
+            const email = document.getElementById("email0").value;
+            if (!isValidEmail(email)) { 
+				var txt="أدخل بريد الكتروني صالح";
+				const box = document.getElementById('errorBox');
+				box.textContent = txt;
+				box.style.display = 'block';
+				box.style.color = '#fff';
+				box.style.backgroundColor = 'red';
+				setTimeout(() => {
+					box.style.display = 'none';
+				}, 10000);
+				return false;
+			}
+			return true;
+        }
+
+        function isValidEmail(email) {
+            const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return regex.test(email);
+        }
+	</script>
+	
+</body>
+</html>

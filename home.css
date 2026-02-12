@@ -1,0 +1,145 @@
+/* header */
+header {
+  display: flex;          
+  justify-content: space-between; 
+  align-items: center;    
+  padding: 10px 20px;     
+  background-color: #fff; 
+  border-bottom: 1px solid #e0e0e0; 
+}
+
+/* logo*/
+.logo .circle {
+ width: 50px;
+  height: 50px;
+  background-color: #0A66C2; 
+  border-radius: 50%;
+  position: relative;
+}
+.circle::after {
+  content: "س؟";
+  color: white;
+  font-size: 2rem;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.changeback{
+ width: 50px;
+  height: 50px;
+  background: linear-gradient(135deg, #0A66C2 0%, #5FBA7D 100%);	
+  border-radius: 50%;
+  position: relative;
+}
+.circle:hover:after{
+	content:"ج!";
+	color: white;
+	font-size: 2rem;
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+}
+/*.circle[disabled]:hover:after{
+ content: "س؟";
+  color: white;
+  font-size: 2rem;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}*/
+/* buttons */
+.b1 {
+	font-size:1.8rem;
+	padding: 1rem 0;	
+	width:20rem;
+	text-align:center;
+  text-decoration: none;   
+  color: #333;             
+  border: 1px solid #e0e0e0; 
+  border-radius: 4px;      
+}
+
+.b1:hover{
+	cursor:pointer;
+	box-shadow:0 0.4rem 1.4rem 0 rgba(86,185,235,0.5);
+	transform: translateY(-.1rem);
+	transition: transform 150ms;
+}
+.b1[disabled]:hover{
+	cursor:not-allowed;
+	box-shadow:none;
+	transform:none;
+}
+:root{
+	/*background-color:#f5e9ff;*/
+	background:radial-gradient(circle,white,#0A66C2);	
+	font-size: 62.5%;
+}
+*{
+	box-sizing:border-box;
+	font-family:Arial,Helvetica,sans-serif;
+	margin:0;
+	padding:0;
+	color:#333;
+}
+
+h2{
+	margin-bottom: 1rem;
+	font-size:5.4rem;
+	color: #56a5eb;
+	margin-bottom:5rem;
+}
+/*h2 > span{
+	font-size:2.4rem;
+	font-weight:500;
+}
+/*h2{
+	font-size: 4.3rem;
+	margin-bottom:4rem;
+	font-weight:700;
+}
+h3{
+	font-size:2.8rem;
+	font-weight:500;
+}*/
+
+.flex{
+	display: flex;
+	flex-direction: column;
+	justify-content:center;
+	align-items:center;
+}
+
+.b2{
+	font-size:1.8rem;
+	padding: 1rem 0;
+	width:20rem;
+	text-align:center;
+	border: 0.1rem solid #56a5eb;
+	margin-bottom:1rem;
+	text-decoration:none;
+	color:#56a5eb;
+	background-color:white;
+}
+.b2:hover{
+	cursor:pointer;
+	box-shadow:0 0.4rem 1.4rem 0 rgba(86,185,235,0.5);
+	transform: translateY(-.1rem);
+	transition: transform 150ms;
+}
+.b2[disabled]:hover{
+	cursor:not-allowed;
+	box-shadow:none;
+	transform:none;
+}
+#log {
+  color: #0A66C2;         
+}
+
+#reg {
+  background-color: #0A66C2;
+  color: white;
+}

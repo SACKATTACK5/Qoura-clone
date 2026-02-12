@@ -1,0 +1,259 @@
+*{
+	box-sizing:border-box;
+	font-family:Arial,Helvetica,sans-serif;
+	margin:0;
+	padding:0;
+	color:#333;
+}
+header {
+  display: flex;          
+  justify-content:  space-between; 
+  align-items: center;    
+  padding: 10px 20px;     
+  background-color: gray; 
+  border-bottom: 1px solid #e0e0e0; 
+}
+.popup {
+  display: none; 
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7); 
+  z-index: 1000;
+  justify-content: center;
+  align-items: center;
+}
+.open{
+	display:flex;
+}
+.insidePopUp {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  width: 80%;
+  max-width: 500px;
+  text-align: center;
+  position: relative;
+}
+.sub{
+	display:inline-block;
+	margin:0;
+	padding:0;
+	vertical-align:baseline;
+	border:0;
+	position:relative;
+}
+.quitAsk {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 24px;
+  cursor: pointer;
+}
+.tips{
+	background-color:#ADD8E6;
+}
+
+.logo{
+  display: flex;          
+  justify-content: space-between; 
+  /*align-items: center;    */
+  position:relative;
+  /*right:600px;*/
+  padding: 10px 20px;     
+  background-color: gray; 
+}
+.user{
+	color: white;
+	text-decoration-line: underline;
+}	
+.askB{
+	font-size:1.1rem;
+	font-family: Arial, sans-serif;
+	/*padding: 1rem 0;
+	width:5rem;
+	height:1rem;
+	justify-content: center;
+	text-align:center;
+	border: 0 solid #B92B27;
+	border-radius:40%;
+	margin-bottom:1rem;
+	text-decoration:none;
+	color:white;
+	background-color:#B92B27;transition: background-color 0.3s;display: inline-flex;*/
+	
+	align-items: center;
+	justify-content: center;
+	padding: 8px 16px;
+	background-color: #B92B27; 
+	color: white; 
+	border: none;
+	border-radius: 20px; 
+	font-weight: none;
+	cursor: pointer;
+	
+
+	gap: 8px;
+}
+.logo .circle {
+ width: 50px;
+  height: 50px;
+  background-color: blue; 
+  border-radius: 50%;
+  position: relative;
+}
+.logo.letters{
+	width: 50px;
+  height: 50px;
+  background-color: #FFF; 
+}
+.letters::after{
+	content : "ؤال؟ ";
+	color:red;
+	font-size: 2.2rem;
+	/*padding: 13px;*/
+	position: relative;
+}
+.circle::after {
+  content: "س";
+  color: white;
+  font-size: 2rem;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.logo:hover .circle {
+  background-color: red; 
+}
+
+.logo:hover .circle::after {
+  content: "ج"; 
+  color: white;
+}
+
+.logo:hover .letters::after {
+  content: "واب!";
+  color: blue; 
+}
+dt{
+	display: inline-block;
+	margin:5px;
+}
+.ques{
+	font-family:Arial, sans-serif;
+	background: #f8f9fa;
+	border-radius:8px;
+    max-width: 600px;
+    margin: 20px auto;
+	box-shadow:0 2px 5px rgba(0,0,0,0.1);
+}
+.ques h3{
+        font-size: 0.9em;
+        opacity: 0.8;
+}
+.ques p{
+        padding: 20px;
+        background: white;
+        font-size: 1.1em;
+        line-height: 1.6;
+        border-left: 4px solid #3498db;
+}
+.reply {
+    display: inline-block;
+    font-size: 24px;
+    color: #3498db;
+    cursor: pointer;
+    transition: all 0.3s ease+-;
+    margin: 0 5px;
+    text-decoration: none;
+}
+
+.reply:hover {
+    color: #e74c3c;
+    transform: scale(1.2);
+}
+select {
+        appearance: none;
+        outline: 0;
+		background: #f1f1f1;
+        background-image: none;
+            width: 100%;
+            height: 100%;
+            color: black;
+            cursor: pointer;
+            border: 1px solid black;
+            border-radius: 3px;
+   }
+.select {
+            position: relative;
+            display: block;
+            width: 15em;
+            height: 2em;
+            line-height: 3;
+            overflow: hidden;
+            border-radius: .25em;
+            padding-bottom: 10px;
+}
+.ans{
+	font-family:Arial, sans-serif;
+	background: #f8f9fa;
+	border-radius:8px;
+    max-width: 500px;
+    margin: 20px auto;
+	box-shadow:0 2px 5px rgba(0,0,0,0.1);
+}
+.ans p{
+        padding: 20px;
+        background: white;
+        font-size: 1.1em;
+        line-height: 1.6;
+        border-left: 4px solid green;
+}
+.ans h3{
+        font-size: 0.9em;
+        opacity: 0.8;
+}
+.line{
+  border-bottom: 1px solid #ff5252; /* أحمر أنيق */
+  width: 50%; /* عرض مناسب */
+  margin: 12px auto; /* توسيط الخط */
+  padding-bottom: 4px; /* مسافة تحت الخط */
+}
+.line2{
+  height: 1px;
+  background: linear-gradient(to right, transparent, blue, transparent);
+  border: none;
+}
+.delete-btn {
+  background-color: #ff4757;
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-family: 'Tajawal', sans-serif;
+  transition: all 0.3s;
+}
+
+.delete-btn:hover {
+  background-color: #e84118;
+  transform: scale(1.05);
+}
+.update {
+  background-color: blue;
+  color: white;
+  border: none;
+  padding: 1px 8px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-family: 'Tajawal', sans-serif;
+  transition: all 0.3s;
+}
+
+.update:hover {
+  background-color: green;
+  transform: scale(1.05);
+}

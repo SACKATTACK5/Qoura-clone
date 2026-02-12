@@ -1,0 +1,38 @@
+.ques{
+	font-family:Arial, sans-serif;
+	background: #f8f9fa;
+	border-radius:8px;
+    max-width: 600px;
+    margin: 20px auto;
+	box-shadow:0 2px 5px rgba(0,0,0,0.1);
+}
+.ques p{
+        padding: 20px;
+        background: white;
+        font-size: 1.1em;
+        line-height: 1.6;
+        border-left: 4px solid #3498db;
+}
+.ans{
+	font-family:Arial, sans-serif;
+	background: #f8f9fa;
+	border-radius:8px;
+    max-width: 500px;
+    margin: 20px auto;
+	box-shadow:0 2px 5px rgba(0,0,0,0.1);
+}
+.ans p{
+        padding: 20px;
+        background: white;
+        font-size: 1.1em;
+        line-height: 1.6;
+        border-left: 4px solid green;
+}
+h1{
+  color: #2c3e50; /* لون أزرق غامق أنيق */
+  text-align: center;
+  margin: 20px 0;
+  padding: 10px;
+  border-bottom: 2px solid red; /* خط زخرفي تحت العنوان */
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}

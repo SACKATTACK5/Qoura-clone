@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html dir ="rtl" lang = "ar">
+<head >
+	<title>انشاء حساب</title>
+	<link rel="stylesheet" href="login.css" />
+	<meta charset="utf-8"/>
+</head>
+<body>
+	<div class="logo">
+		<div class="circle"></div>
+	</div>
+	<form  action="insertReg.php" method="POST" onsubmit="return validateForm()">
+		<a>اسم المستخدم:</a>
+		<input type="text" name="identity" id="uname" value=""><br>
+		<a>البريد  الالكتروني:</a>
+		<input type="text" name="mail" id ="email0" value=""><br>
+		<a>كلمة المرور:</a>
+		<input type="password" id="pass" name="password" value=""><br>
+		<input type="submit" class="b" value="تسجيل الدخول" >
+		
+	</form>
+	<div id="errorBox" style="margin: 10px 0; padding: 10px; display: none;"></div>
+	<div id="passwordErrors" style="color:red;"></div>
+	<script>
+		window.onload=function(){
+			let savedBG=localStorage.getItem('background_image');
+			console.log(savedBG);
+			if(savedBG){
+				document.documentElement.style.setProperty('background',savedBG);
+			}
+			//localStorage.clear();
+		}
+		function validateForm() {
+			const isEmailValid = checkEmail();
+			const isPasswordValid = checkP();
+			return isEmailValid && isPasswordValid; // يُرسل النموذج فقط إذا كانت القيم صحيحة
+		}
+		function checkEmail() {
+            const email = document.getElementById("email0").value;
+            if (!isValidEmail(email)) { 
+				var txt="أدخل بريد الكتروني صالح";
+				const box = document.getElementById('errorBox');
+				box.textContent = txt;
+				box.style.display = 'block';
+				box.style.color = '#fff';
+				box.style.backgroundColor = 'red';
+				setTimeout(() => {
+					box.style.display = 'none';
+				}, 10000);
+				return false;
+				
+			}
+			return true;
+		}
+	function validatePassword(password) {
+		const minLength = 8;
+		const hasUpperCase = /[A-Z]/.test(password);
+		const hasLowerCase = /[a-z]/.test(password);
+		const hasNumbers = /[0-9]/.test(password);
+		const hasSpecialChars = /[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(password);
+    
+		const isLengthValid = password.length >= minLength;
+		const isValid = isLengthValid && hasUpperCase && hasLowerCase && hasNumbers && hasSpecialChars;
+    
+		return {
+			isValid,
+			errors: {
+				length: !isLengthValid,
+				noUpperCase: !hasUpperCase,
+				noLowerCase: !hasLowerCase,
+				noNumbers: !hasNumbers,
+				noSpecialChars: !hasSpecialChars
+			}
+		};
+		}
+		function checkP(){
+			pass=document.getElementById("pass").value;
+			const validation = validatePassword(pass);
+			const errorDiv = document.getElementById('passwordErrors');
+			  let list = '';
+			if (validation.isValid) {
+				console.log("كلمة المرور صالحة");
+			}
+			else {
+				list += '<p>يجب أن تحتوي كلمة المرور على:</p><ul>';
+				if (validation.errors.length) list += '<li>8 أحرف على الأقل</li>';
+                if (validation.errors.noUpperCase) list += '<li>حرف كبير واحد على الأقل (A-Z)</li>';
+                if (validation.errors.noLowerCase) list += '<li>حرف صغير واحد على الأقل (a-z)</li>';
+                if (validation.errors.noNumbers) list += '<li>رقم واحد على الأقل (0-9)</li>';
+                if (validation.errors.noSpecialChars) list += '<li>رمز خاص واحد على الأقل (!@#$%...)</li>';
+				list+='</u>';
+				errorDiv.innerHTML = list;
+				errorDiv.style.display='block'
+				setTimeout(() => {
+					errorDiv.style.display = 'none';
+				}, 10000);
+				return false;
+			}
+			return true;
+		}
+
+        function isValidEmail(email) {
+            const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return regex.test(email);
+        }
+		function goToMain(){
+			window.location.href="main.php";
+		}
+	</script>
+	
+</body>
+</html>
